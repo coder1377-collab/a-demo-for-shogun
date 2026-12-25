@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>To-Do List</title>
+<style>
+body {font-family: Arial, sans-serif; margin: 2rem;}
+#todo-list {list-style: none; padding: 0;}
+#todo-list li {padding: 0.5rem 0; display: flex; align-items: center;}
+#todo-list li.completed {text-decoration: line-through; color: #777;}
+button {margin-left: 0.5rem;}
+</style>
+</head>
+<body>
+<h1>To-Do List</h1>
+<input id="new-item" type="text" placeholder="Add new item" />
+<button id="add-btn">Add</button>
+<ul id="todo-list"></ul>
+<script>
+document.getElementById('add-btn').addEventListener('click', () => { addItem(); });
+document.getElementById('new-item').addEventListener('keypress', e => { if (e.key === 'Enter') addItem(); });
+function addItem() {
+  const input = document.getElementById('new-item');
+  const text = input.value.trim();
+  if (!text) return;
+  const li = document.createElement('li');
+  const span = document.createElement('span');
+  span.textContent = text;
+  li.appendChild(span);
+  const del = document.createElement('button');
+  del.textContent = '✖';
+  del.addEventListener('click', () => li.remove());
+  li.appendChild(del);
+  li.addEventListener('click', () => li.classList.toggle('completed'));
+  document.getElementById('todo-list').appendChild(li);
+  input.value = '';
+}
+</script>
+</body>
+</html>
